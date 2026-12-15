@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>سابقة · تدقيق الدقة</title>
+<style>
+body{margin:0;font:16px/1.7 system-ui,Tahoma,sans-serif;background:#F7F6F2;color:#17211D}main{max-width:700px;margin:0 auto;padding:16px}
+textarea{width:100%;min-height:140px;padding:10px;border:1px solid #DAD8D0;border-radius:8px;font:inherit}
+button{font:inherit;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #DAD8D0;background:#fff;cursor:pointer;margin:4px 4px 0 0}
+button[aria-pressed="true"]{background:#17211D;color:#fff}.c{background:#fff;border:1px solid #DAD8D0;border-radius:10px;padding:12px;margin-top:10px}
+.sol{border-top:1px dashed #DAD8D0;margin-top:8px;padding-top:8px}.t{color:#5C6A64;font-size:13px}#sum{font-weight:600;margin:10px 0}
+</style></head>
+<body><main>
+<h1>تدقيق الدقة</h1>
+<p class="t">اكتب 20 إلى 50 مشكلة (سطر لكل مشكلة، من مجالات مختلفة). ثم احكم على كل حل يظهر: هل هو تقرير شخصي حقيقي ومطابق للمشكلة؟ النتيجة تعطيك التغطية والدقة الفعلية.</p>
+<textarea id="problems" aria-label="المشاكل"></textarea>
+<button id="run" type="button">شغّل</button> <span id="st" class="t"></span>
+<div id="sum"></div><div id="rows"></div>
+<button id="export" type="button">تصدير النتائج JSON</button><textarea id="json" aria-label="النتائج" readonly></textarea>
+</main>
+<script type="module">
+import { mountAudit } from "./engine/audit-ui.js";
+mountAudit(document, { storage: window.localStorage, fetchFn: (...a) => fetch(...a) });
+</script></body></html>

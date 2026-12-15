@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سابقة · ابحث عمّا نجح فعلاً</title>
+<style>
+:root{--bg:#F7F6F2;--card:#fff;--ink:#17211D;--mute:#5C6A64;--line:#DAD8D0;--acc:#0F7A63;--accbg:#E3F1EC}
+@media (prefers-color-scheme:dark){:root{--bg:#101613;--card:#18211D;--ink:#EEF2EF;--mute:#9BAAA3;--line:#2B3832;--acc:#4FC3A4;--accbg:#173A30}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 18px 40px}h1{font-size:28px;margin:10px 0 4px}.t{color:var(--mute);font-size:14px}
+textarea,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+textarea{min-height:92px}button{font:inherit;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#go{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600;margin-top:10px}button:disabled{opacity:.5}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px}.c.top{border-color:var(--acc)}
+.b{display:inline-block;font-size:13px;padding:1px 10px;border-radius:999px;background:var(--accbg);color:var(--acc);margin-inline-end:6px}
+ol{padding-inline-start:22px;margin:8px 0}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}a{color:var(--acc)}summary{cursor:pointer;min-height:44px}
+details.s{margin-top:24px}#st{min-height:24px;margin-top:8px}
+</style>
+</head>
+<body><main>
+<h1>سابقة</h1>
+<p class="t">اكتب مشكلتك. نبحث لك عمّا نجح فعلاً مع من جرّبوه، ونقول لك بصراحة إن لم نجد دليلاً.</p>
+<textarea id="q" maxlength="500" aria-label="مشكلتك"></textarea>
+<button id="go" type="button">ابحث</button>
+<div id="st" class="t" aria-live="polite"></div>
+<div id="out"></div>
+<div id="notes"></div>
+<details class="s"><summary>الإعدادات (مفاتيح اختيارية)</summary>
+<p class="t">لا يوجد خادم هنا، فمفاتيحك تُحفظ في متصفحك فقط وتُرسل مباشرة إلى Google.</p>
+<label class="t" for="ytKey">مفتاح YouTube Data API (للعربية ولكل المواضيع)</label><input id="ytKey" type="password" autocomplete="off">
+<label class="t" for="gKey">مفتاح Gemini (اختياري: يترجم سؤالك العربي للبحث في المصادر الإنجليزية)</label><input id="gKey" type="password" autocomplete="off">
+<button id="save" type="button" style="margin-top:10px">حفظ</button><div id="ks" class="t"></div>
+</details>
+</main>
+<script type="module">
+import { mount } from "./engine/ui.js";
+mount(document, { storage: window.localStorage, fetchFn: (...a) => fetch(...a) });
+</script>
+</body></html>
