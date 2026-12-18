@@ -18,7 +18,8 @@ test("solution: ranked, avoid list, evidence kept, steps parsed", async () => {
   const r = await mk([fakeSource("se", GOOD)]).ask(Q);
   assert.equal(r.kind, "solution");
   assert.deepEqual(r.solutions[0].steps, ["Turn off", "Wait", "Turn on"]);
-  assert.equal(r.solutions[0].confirms, 2); assert.equal(r.solutions[0].fails, 1);
+  assert.equal(r.solutions[0].confirms, 3); assert.equal(r.solutions[0].fails, 1);   // 2 commenters + the asker's acceptance
+  assert.equal(r.solutions[0].accepted, true);
   assert.ok(r.solutions[0].proof.length === 3 && r.solutions[0].proof[0].url);
   assert.deepEqual(r.avoid, ["Factory reset"]);
   assert.ok(!r.solutions.some((s) => s.steps[0] === "Factory reset"));
@@ -79,4 +80,12 @@ test("rewriter used only for Arabic, its failure is a note not a crash", async (
   const bad = mk([fakeSource("se", GOOD)], { rewriter: async () => { throw new Error("Gemini HTTP 429"); } });
   const r = await bad.ask("الواي فاي متصل لكن لا يوجد إنترنت في هاتفي");
   assert.ok(r.notes.some((n) => n.source === "rewriter"));
+});
+
+test("knowledge question is redirected without touching any source", async () => {
+  const src = fakeSource("se", GOOD), b = mk([src]);
+  const r = await b.ask("is it true that cold weather causes colds in kids");
+  assert.equal(r.kind, "not_a_problem"); assert.equal(src.calls, 0);
+  const real = await b.ask("how to fix wifi connected but no internet on phone");
+  assert.equal(real.kind, "solution");
 });

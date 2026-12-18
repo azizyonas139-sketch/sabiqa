@@ -1,0 +1,77 @@
+{
+ "synthetic": true,
+ "rows": [
+  {
+   "question": "wifi connected but no internet on phone",
+   "threads": [
+    {
+     "id": "t1",
+     "source": "se",
+     "title": "wifi connected but no internet on phone",
+     "url": "https://example.test/t1",
+     "posts": [
+      {
+       "id": "a1",
+       "kind": "answer",
+       "text": "Popular but broken advice",
+       "author": "p",
+       "ts": 1797120000,
+       "accepted": false,
+       "url": "https://example.test/a/a1",
+       "score": 900
+      },
+      {
+       "id": "c1",
+       "kind": "comment",
+       "text": "didn't work",
+       "parentId": "a1",
+       "author": "u1",
+       "ts": 1797202800,
+       "url": "https://example.test/c/c1"
+      },
+      {
+       "id": "c2",
+       "kind": "comment",
+       "text": "no luck",
+       "parentId": "a1",
+       "author": "u2",
+       "ts": 1797202800,
+       "url": "https://example.test/c/c2"
+      },
+      {
+       "id": "a2",
+       "kind": "answer",
+       "text": "Quiet fix that works",
+       "author": "q",
+       "ts": 1797120000,
+       "accepted": false,
+       "url": "https://example.test/a/a2",
+       "score": 3
+      },
+      {
+       "id": "c3",
+       "kind": "comment",
+       "text": "worked for me",
+       "parentId": "a2",
+       "author": "u3",
+       "ts": 1797202800,
+       "url": "https://example.test/c/c3"
+      },
+      {
+       "id": "c4",
+       "kind": "comment",
+       "text": "that fixed it",
+       "parentId": "a2",
+       "author": "u4",
+       "ts": 1797202800,
+       "url": "https://example.test/c/c4"
+      }
+     ]
+    }
+   ],
+   "relevant": [
+    "se:t1:a2"
+   ]
+  }
+ ]
+}

@@ -16,22 +16,24 @@ export function recencyFactor(tsSec, nowSec) {
   return Math.max(RECENCY_FLOOR, Math.pow(0.5, age / HALF_LIFE_DAYS));
 }
 
-export function counts(s) {
-  return { pos: s.confirms + (s.askerConfirmed ? 2 : 0) + s.fbPos, neg: s.fails + s.fbNeg };
+export function counts(s, weighted = false) {
+  const c = weighted && s.wConfirms !== undefined ? s.wConfirms : s.confirms, f = weighted && s.wFails !== undefined ? s.wFails : s.fails;
+  return { pos: c + (s.askerConfirmed ? 1 : 0) + s.fbPos, neg: f + s.fbNeg };
 }
 
-export function confidenceLabel(s) {
-  const { pos, neg } = counts(s), n = pos + neg;
+export function confidenceLabel(s, weighted = false) {
+  const { pos, neg } = counts(s, weighted), n = pos + neg;
   if (!n) return "بلا تأكيد بعد";
+  if (neg === 0 && pos < 3) return `تأكيد محدود (${pos})`;
   const lb = wilsonLower(pos, n);
   return lb >= 0.55 ? "نجح مع أغلب من جرّبوه" : lb >= 0.3 ? "نجح مع بعضهم" : "نتائجه متضاربة";
 }
 
-export function rank(solutions, nowSec) {
+export function rank(solutions, nowSec, { weighted = false } = {}) {
   for (const s of solutions) {
-    const { pos, neg } = counts(s);
+    const { pos, neg } = counts(s, weighted);
     s.score = wilsonLower(pos, pos + neg) * recencyFactor(s.lastEvidenceTs || s.ts, nowSec);
-    s.label = confidenceLabel(s);
+    s.label = confidenceLabel(s, weighted);
   }
-  return [...solutions].sort((a, b) => b.score - a.score || counts(b).pos - counts(a).pos);
+  return [...solutions].sort((a, b) => b.score - a.score || counts(b, weighted).pos - counts(a, weighted).pos);
 }

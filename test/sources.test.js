@@ -41,8 +41,8 @@ function ytFetch(log) {
     log.push(url);
     const u = new URL(url);
     if (u.pathname.endsWith("/search")) return resp({ items: [
-      { id: { videoId: "v1" }, snippet: { title: "Fix it", channelTitle: "Home", publishedAt: "2025-01-01T00:00:00Z" } },
-      { id: { videoId: "v2" }, snippet: { title: "No comments", channelTitle: "X", publishedAt: "2025-02-01T00:00:00Z" } }] });
+      { id: { videoId: "v1" }, snippet: { title: "كيف أزيل بقعة زيت بسرعة", channelTitle: "Home", publishedAt: "2025-01-01T00:00:00Z" } },
+      { id: { videoId: "v2" }, snippet: { title: "ازالة بقعة زيت بدون تعليقات", channelTitle: "X", publishedAt: "2025-02-01T00:00:00Z" } }] });
     if (u.searchParams.get("videoId") === "v2") return resp({ error: { message: "commentsDisabled" } }, 403);
     return resp({ items: [{ id: "k1", snippet: { topLevelComment: { snippet: { textOriginal: "نجح معي", authorChannelId: { value: "u1" }, publishedAt: "2025-03-01T00:00:00Z" } } } }] });
   };
@@ -55,7 +55,7 @@ test("youtube: needs key, skips videos without comments, counts quota, errors ar
   assert.equal(yt.supports(), false);
   key = "K";
   assert.equal(yt.supports(), true);
-  const th = await yt.search("كيف أزيل بقعة زيت");
+  const th = await yt.search("كيف أزيل بقعة زيت", "كيف أزيل بقعة زيت");
   assert.deepEqual(th.map((t) => t.id), ["v1"]);
   assert.equal(th[0].posts[1].parentId, "v1"); assert.match(th[0].posts[1].url, /&lc=k1$/);
   await yt.search("another"); 
@@ -67,4 +67,19 @@ test("gemini rewriter: parses text, tolerates missing key and HTTP errors", asyn
   assert.equal(await ok("بقعة زيت"), "remove oil stain shirt");
   assert.equal(await geminiRewriter({ getKey: () => "" })("x"), null);
   await assert.rejects(geminiRewriter({ getKey: () => "k", fetchFn: async () => resp({}, 429) })("x"), /429/);
+});
+
+test("stackexchange: site list fetched once, cached 7 days, drives routing", async () => {
+  const log = [], store = createStore();
+  const fetchFn = async (url) => {
+    log.push(url); const u = new URL(url);
+    if (u.pathname.endsWith("/sites")) return resp({ items: [{ site_type: "main_site", api_site_parameter: "crafts", name: "Arts & Crafts", audience: "crafters making paper folding projects" }, { site_type: "meta_site", api_site_parameter: "meta.crafts", name: "Meta", audience: "paper folding" }] });
+    return resp({ items: [] });
+  };
+  const se = createStackExchange({ fetchFn, store, now: () => NOW });
+  await se.search("origami paper folding crease keeps tearing").catch(() => {});
+  await se.search("origami paper folding crease keeps tearing").catch(() => {});
+  assert.equal(log.filter((u) => u.includes("/sites")).length, 1);
+  assert.ok(log.some((u) => u.includes("site=crafts")));
+  assert.ok(!log.some((u) => u.includes("meta.crafts")));
 });

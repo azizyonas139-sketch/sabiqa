@@ -10,14 +10,14 @@ function mkEl() {
     appendChild(c) { this.children.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = v; },
     get textContent() { return this._t; }, set textContent(v) { this._t = String(v); this.children = []; } };
 }
-function fakeDoc() { const ids = {}; for (const i of 'q go st out notes ytKey gKey save ks problems run export json rows sum'.split(' ')) ids[i] = mkEl(); return { ids, createElement: () => mkEl(), getElementById: (i) => ids[i] || (ids[i] = mkEl()) }; }
+function fakeDoc() { const ids = {}; for (const i of 'q go st out notes ytKey gKey wURL save ks problems run export json rows sum bench'.split(' ')) ids[i] = mkEl(); return { ids, createElement: () => mkEl(), getElementById: (i) => ids[i] || (ids[i] = mkEl()) }; }
 const all = (e) => e._t + "\n" + e.children.map(all).join("\n");
 const find = (e, pred, acc = []) => { if (pred(e)) acc.push(e); e.children.forEach((c) => find(c, pred, acc)); return acc; };
 const flush = () => new Promise((r) => setTimeout(r, 30));
 
 const seFetch = async (url) => {
   const u = new URL(url);
-  if (u.pathname.endsWith("/search/advanced")) return resp({ items: [{ question_id: 1, title: "Wifi", link: "https://x.test/q/1" }] });
+  if (u.pathname.endsWith("/search/advanced")) return resp({ items: [{ question_id: 1, title: "Wifi connected but no internet on phone", link: "https://x.test/q/1" }] });
   if (u.pathname.endsWith("/answers")) return resp({ items: [{ answer_id: 2, question_id: 1, body: "<p>1. Reboot router</p><p>2. Wait</p>", owner: { display_name: "ann" }, is_accepted: true, creation_date: 1760000000, link: "https://x.test/a/2" }] });
   return resp({ items: [{ comment_id: 3, post_id: 2, body: "worked for me", owner: { display_name: "bob" }, creation_date: 1760000100 }] });
 };
@@ -65,8 +65,10 @@ test("audit page: runs problems, collects judgments, computes precision", async 
   doc.ids.problems.value = "wifi connected but no internet on my phone\nprinter jams every single page";
   await a.run();
   assert.equal(a.rows.length, 2);
-  const btn = find(doc.ids.rows, (e) => e._t === "تقرير حقيقي ومطابق")[0]; btn.onclick();
-  assert.match(doc.ids.sum._t, /الدقة: 100%/);
+  const btn = find(doc.ids.rows, (e) => e._t === "حل صحيح وعملي")[0]; btn.onclick();
+  assert.match(doc.ids.sum._t, /دقة ما يعرضه المحرك: 100%/);
   doc.ids.export.onclick();
+  await new Promise((r) => setTimeout(r, 30));
   assert.equal(JSON.parse(doc.ids.json.value).summary.total, 2);
+  assert.match(doc.ids.bench._t, /outcome_evidence/);
 });

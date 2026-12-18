@@ -11,6 +11,7 @@ export const LABELED = [
   ["ما اشتغل معي", "fail"], ["لم ينجح", "fail"], ["نفس المشكلة", "fail"],
   ["Did this work for you?", "none"], ["Which Android version are you on?", "none"],
   ["Thanks for the explanation", "none"], ["هل جرّبت إعادة التشغيل؟", "none"],
+  ["ادعولي انجح كلش تعبت", "none"], ["انا من اشد معجبين الدحيح واتمنى من الله يحقق احلامي", "none"], ["نجح ابني في الامتحان", "none"], ["الحمد لله اشتغل معي", "confirm"],   // regressions from real screenshots
   ["worked until the update, now it's broken", "fail"],      // known hard: mixed claim
   ["I thought it would work but sadly no", "fail"],          // known hard: hedged negative
 ];

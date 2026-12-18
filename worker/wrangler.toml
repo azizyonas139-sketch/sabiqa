@@ -1,0 +1,11 @@
+name = "sabiqa-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://azizyonas139-sketch.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sabiqa"
+database_id = "REPLACE_WITH_YOUR_D1_ID"

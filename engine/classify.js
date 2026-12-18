@@ -8,14 +8,17 @@ const FAIL = [
   /still (happens|broken|fails|failing|getting|have|the same|not|no)\b/, /\bfailed\b/, /\buseless\b/,
   /ما (اشتغل|نجح|نفع|زبط|اتحل)/, /لم (ينجح|يعمل|ينفع)/, /لا يعمل/, /نفس المشكل/, /ما فادني/,
 ];
+const END = "(?=\\s|$|[.!,،؟?])";
 const CONFIRM = [
   /\bwork(ed|s|ing)?\b/, /\bfixed\b/, /\bsolved\b/, /did the trick/, /that did it/, /problem (is )?(gone|resolved)/,
-  /اشتغل/, /نجح/, /تم الحل/, /اتحلت/, /انحلت/, /حلت المشكل/, /زبط/,
+  new RegExp("(?:^|\\s)(?:اشتغل|اشتغلت|زبط|زبطت|اتحل|اتحلت|انحل|انحلت|تم الحل|حلت المشكله|نجح معي|نجحت معي|نجح الحل|نجحت الطريقه)" + END),
 ];
+// Hopes, prayers and exams are not outcome reports ("pray that I succeed" is not "it worked").
+const WISH = /ادعولي|ادعو لي|ادعوا لي|دعواتكم|اتمنى|ان شاء الله|انشاء الله|يارب|ربي يوفق|الله يوفق|امتحان|اختبار|نتيجه الثانويه/;
 
 export function labelOne(text) {
   const t = normalize(text).trim();
-  if (!t || t.endsWith("?") || t.endsWith("؟")) return "none";
+  if (!t || t.endsWith("?") || t.endsWith("؟") || WISH.test(t)) return "none";
   if (FAIL.some((p) => p.test(t))) return "fail";
   if (CONFIRM.some((p) => p.test(t))) return "confirm";
   return "none";

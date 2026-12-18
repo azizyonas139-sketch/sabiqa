@@ -10,13 +10,19 @@ GitHub Pages فقط: ملفات ثابتة، لا خادم. المحرك (`engin
 3. في المستودع: Settings ثم Pages ثم Source = Deploy from a branch ثم Branch = main و Folder = / (root) ثم Save.
 4. بعد دقائق: https://USERNAME.github.io/sabiqa/  (التدقيق: /audit.html)
 
+## Cloudflare Worker (اختياري، يفتح الأصوات المشتركة والبحث العام والمنتديات)
+شرح النشر بالتفصيل: worker/README.md. بعد نشره الصق رابطه في إعدادات الموقع.
+
 ## المفاتيح (اختيارية، تُحفظ في متصفحك فقط)
 - YouTube Data API v3 (Google Cloud Console): يفتح العربية وكل المواضيع. **قيّد المفتاح بـ HTTP referrer = https://USERNAME.github.io/*** .
 - Gemini (Google AI Studio): يترجم السؤال العربي لبحث إنجليزي في Stack Exchange.
 - بدون مفاتيح: يعمل Stack Exchange للأسئلة المكتوبة بالإنجليزية فقط.
 
-## الاختبار
-    node --test        # 22 اختباراً، لا اعتماديات
+## الاختبار والمقارنة
+    node --test                              # 65 اختباراً، لا اعتماديات
+    node tools/bench.js eval/dataset.json    # يقارن ترتيب الأدلة بالترتيب بالأصوات/ترتيب البحث (dataset من audit.html)
+
+السجل الكامل والقرارات والحدود: DEVELOPMENT_LOG.md
 
 ## بنية المحرك
 text, classify (قابل للاستبدال), aggregate, scoring (Wilson), safety, router, store, brain, sources/{stackexchange,youtube}, llm (اختياري), eval.

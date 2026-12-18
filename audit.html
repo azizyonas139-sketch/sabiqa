@@ -10,11 +10,11 @@ button[aria-pressed="true"]{background:#17211D;color:#fff}.c{background:#fff;bor
 </style></head>
 <body><main>
 <h1>تدقيق الدقة</h1>
-<p class="t">اكتب 20 إلى 50 مشكلة (سطر لكل مشكلة، من مجالات مختلفة). ثم احكم على كل حل يظهر: هل هو تقرير شخصي حقيقي ومطابق للمشكلة؟ النتيجة تعطيك التغطية والدقة الفعلية.</p>
+<p class="t">اكتب 20 إلى 50 مشكلة (سطر لكل مشكلة، من مجالات مختلفة). ستظهر لكل مشكلة حلول مرشّحة من عدة طرق ترتيب بترتيب مخفي (أعمى). احكم على كل حل: هل هو حل صحيح وعملي لهذه المشكلة؟ ثم اضغط «احسب المقارنة» لترى هل ترتيب الأدلة يتفوّق على الترتيب بالأصوات أو بترتيب البحث.</p>
 <textarea id="problems" aria-label="المشاكل"></textarea>
 <button id="run" type="button">شغّل</button> <span id="st" class="t"></span>
 <div id="sum"></div><div id="rows"></div>
-<button id="export" type="button">تصدير النتائج JSON</button><textarea id="json" aria-label="النتائج" readonly></textarea>
+<button id="export" type="button">احسب المقارنة وصدّر النتائج</button><pre id="bench" style="white-space:pre-wrap;background:#fff;border:1px solid #DAD8D0;border-radius:8px;padding:10px"></pre><textarea id="json" aria-label="النتائج" readonly></textarea>
 </main>
 <script type="module">
 import { mountAudit } from "./engine/audit-ui.js";
